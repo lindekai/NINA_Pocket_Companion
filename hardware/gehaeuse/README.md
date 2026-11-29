@@ -11,6 +11,15 @@ Two-part case for the LilyGO T-Display (52 × 26 × 6 mm) with a 1100 mAh LiPo b
 
 (*Gehäuse* = case, *Unterteil* = shell, *Deckel* = lid.)
 
+<p align="center">
+  <img src="../../docs/images/case/turntable.gif" width="49%" alt="Rotating render of the assembled case">
+  <img src="../../docs/images/case/exploded.png" width="49%" alt="Exploded view: shell, LiPo battery, T-Display, lid">
+</p>
+<p align="center">
+  <img src="../../docs/images/case/drawing.png" width="100%" alt="Drawing with top, front and USB-side view, 57.3 × 32.8 × 17.7 mm">
+</p>
+<p align="center"><sub>Rendered from the STL files with <a href="../../tools/render_case.py"><code>tools/render_case.py</code></a>. Board, display and battery are simplified blocks.</sub></p>
+
 ## Layout
 
 ```

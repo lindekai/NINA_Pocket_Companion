@@ -65,10 +65,18 @@
 
 ## 📸 In use
 
-<p align="center">
-  <img src="docs/images/photos/companion-am-teleskop.jpg" width="60%" alt="The finished companion in its printed case at the telescope, system status with all devices OK">
-</p>
-<p align="center"><sub>The finished companion in its printed case at the telescope – system status, all devices connected (German display texts).</sub></p>
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/images/photos/companion-gehaeuse.jpg" alt="The companion in the current printed case in front of a guide scope, Info page with battery and N.I.N.A. address"></td>
+    <td align="center" width="50%"><img src="docs/images/photos/companion-am-teleskop.jpg" alt="The companion in its first printed case at the telescope, system status with all devices OK"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Current case: flat lid, USB-C and keys free – Info page with battery and the N.I.N.A. PC it found.</sub></td>
+    <td align="center"><sub>At the telescope – system status, all devices connected.</sub></td>
+  </tr>
+</table>
+
+<p align="center"><sub>Both photos show the German display texts.</sub></p>
 
 ## 🧩 How it works
 
@@ -95,6 +103,11 @@ flowchart LR
 | Keys | GPIO0 (**NEXT**) · GPIO35 (**OPEN / BACK**) |
 | Battery (optional) | LiPo 1100 mAh, 47 × 29 × 8 mm |
 | Case | 3D-printable, see [`hardware/gehaeuse`](hardware/gehaeuse) |
+
+<p align="center">
+  <a href="hardware/gehaeuse"><img src="docs/images/case/turntable.gif" width="360" alt="Rotating render of the 3D-printable case with the display in the window"></a>
+  <a href="hardware/gehaeuse"><img src="docs/images/case/exploded.png" width="360" alt="Exploded view: shell, battery, board with display, lid"></a>
+</p>
 
 Documentation: [LilyGO T-Display wiki](https://wiki.lilygo.cc/products/t-display-series/t-display/)
 
@@ -280,6 +293,13 @@ python3 tools/render_mockups.py
 ```
 
 The script reads the font from the installed Adafruit GFX Library and renders both languages: English to `docs/images/`, German to `docs/images/de/`.
+
+The case renders, the turntable GIF and the drawing come straight from the STL files:
+
+```bash
+pip install numpy pillow
+python3 tools/render_case.py
+```
 
 ## 📝 Changes
 

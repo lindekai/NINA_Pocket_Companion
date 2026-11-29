@@ -30,6 +30,8 @@
 - Probedruck mit allen Änderungen: Platine, Deckel und USB-Öffnung passen.
 
 ### Dokumentation
+- Neues Foto vom Companion im aktuellen Gehäuse (`companion-gehaeuse.jpg`, ohne Metadaten) neben dem ersten Foto im Abschnitt „Im Einsatz“.
+- Neues Skript `tools/render_case.py`: rendert das Gehäuse direkt aus den STL-Dateien (numpy + Pillow) – Ansicht, Explosionsansicht, drehendes GIF und eine Zeichnung mit Draufsicht, Vorderansicht, USB-Seite und Hauptmaßen (deutsch und englisch). Eingebunden in README und Gehäuse-README.
 - README und Gehäuse-README zweisprachig: Englisch in `README.md`, Deutsch in `README.de.md`, oben jeweils ein Sprachumschalter.
 - `render_mockups.py` erzeugt beide Sprachen: Englisch nach `docs/images/`, Deutsch nach `docs/images/de/`. Die deutschen Bilder sind pixelgleich mit den bisherigen.
 - Mockups: Info-Seite auf v0.3 aktualisiert, neue Bilder für den Nachtmodus (Session, Höhenverlauf) und den Helligkeitsbalken. `render_mockups.py` bildet dazu die Rot-Umrechnung und den Balken der Firmware nach.

@@ -65,10 +65,16 @@
 
 ## 📸 Im Einsatz
 
-<p align="center">
-  <img src="docs/images/photos/companion-am-teleskop.jpg" width="60%" alt="Der fertige Companion im gedruckten Gehäuse am Teleskop, Systemstatus mit allen Geräten OK">
-</p>
-<p align="center"><sub>Der fertige Companion im gedruckten Gehäuse am Teleskop – Systemstatus, alle Geräte verbunden.</sub></p>
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/images/photos/companion-gehaeuse.jpg" alt="Der Companion im aktuellen gedruckten Gehäuse vor einem Leitrohr, Info-Seite mit Akku und N.I.N.A.-Adresse"></td>
+    <td align="center" width="50%"><img src="docs/images/photos/companion-am-teleskop.jpg" alt="Der Companion im ersten gedruckten Gehäuse am Teleskop, Systemstatus mit allen Geräten OK"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Aktuelles Gehäuse: Deckel liegt plan, USB-C und Tasten frei – Info-Seite mit Akku und gefundenem N.I.N.A.-PC.</sub></td>
+    <td align="center"><sub>Am Teleskop – Systemstatus, alle Geräte verbunden.</sub></td>
+  </tr>
+</table>
 
 ## 🧩 So funktioniert's
 
@@ -95,6 +101,11 @@ flowchart LR
 | Tasten | GPIO0 (**WEITER**) · GPIO35 (**ÖFFNEN / ZURÜCK**) |
 | Akku (optional) | LiPo 1100 mAh, 47 × 29 × 8 mm |
 | Gehäuse | 3D-druckbar, siehe [`hardware/gehaeuse`](hardware/gehaeuse/README.de.md) |
+
+<p align="center">
+  <a href="hardware/gehaeuse/README.de.md"><img src="docs/images/case/turntable.gif" width="360" alt="Drehendes Rendering des 3D-druckbaren Gehäuses mit Display im Fenster"></a>
+  <a href="hardware/gehaeuse/README.de.md"><img src="docs/images/case/exploded.png" width="360" alt="Explosionsansicht: Unterteil, Akku, Platine mit Display, Deckel"></a>
+</p>
 
 Dokumentation: [LilyGO T-Display Wiki](https://wiki.lilygo.cc/products/t-display-series/t-display/)
 
@@ -280,6 +291,13 @@ python3 tools/render_mockups.py
 ```
 
 Das Skript liest die Schrift aus der installierten Adafruit GFX Library und erzeugt beide Sprachen: Englisch nach `docs/images/`, Deutsch nach `docs/images/de/`.
+
+Die Gehäuse-Renderings, das drehende GIF und die Zeichnung entstehen direkt aus den STL-Dateien:
+
+```bash
+pip install numpy pillow
+python3 tools/render_case.py
+```
 
 ## 📝 Änderungen
 

@@ -9,6 +9,15 @@ Zweiteiliges Gehäuse für das LilyGO T-Display (52 × 26 × 6 mm) mit einem 110
 | [`gehaeuse_unterteil.stl`](gehaeuse_unterteil.stl) | Unterteil für Akku und Platine, Öffnung für USB-C | 57,3 × 32,8 × 16,3 mm |
 | [`gehaeuse_deckel.stl`](gehaeuse_deckel.stl) | Schnappdeckel mit Displayfenster und zwei federnden Tasten | 57,3 × 32,8 × 6,4 mm |
 
+<p align="center">
+  <img src="../../docs/images/case/turntable.gif" width="49%" alt="Drehendes Rendering des zusammengebauten Gehäuses">
+  <img src="../../docs/images/case/exploded.png" width="49%" alt="Explosionsansicht: Unterteil, LiPo-Akku, T-Display, Deckel">
+</p>
+<p align="center">
+  <img src="../../docs/images/de/case/drawing.png" width="100%" alt="Zeichnung mit Draufsicht, Vorderansicht und USB-Seite, 57,3 × 32,8 × 17,7 mm">
+</p>
+<p align="center"><sub>Aus den STL-Dateien gerendert mit <a href="../../tools/render_case.py"><code>tools/render_case.py</code></a>. Platine, Display und Akku sind vereinfachte Blöcke.</sub></p>
+
 ## Aufbau
 
 ```
