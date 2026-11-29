@@ -1,5 +1,7 @@
+<p align="right"><a href="README.md">🇬🇧 English</a> · <b>🇩🇪 Deutsch</b></p>
+
 <p align="center">
-  <img src="docs/images/hero.png" alt="N.I.N.A. Pocket Companion – Statusanzeige für N.I.N.A. auf dem LilyGO T-Display" width="100%">
+  <img src="docs/images/de/hero.png" alt="N.I.N.A. Pocket Companion – Statusanzeige für N.I.N.A. auf dem LilyGO T-Display" width="100%">
 </p>
 
 <p align="center">
@@ -26,39 +28,40 @@
 | 🔭 **Statusanzeige, keine Fernsteuerung** | Die Firmware sendet ausschließlich `HTTP GET`. Es gibt keinen Code zum Starten, Stoppen, Verstellen oder Bewegen. |
 | 📡 **Auto-Discovery** | Leere Host-Angabe genügt: Der Companion findet den N.I.N.A.-PC im lokalen Netz selbst und merkt sich die Adresse. |
 | 📈 **Höhenverlauf** | ±4 Stunden um jetzt, berechnet aus RA/Dec der Montierung und deinem Standort – inkl. Meridiandurchgang. |
-| 🧊 **Ehrliche Anzeige** | Fehlende Werte erscheinen als `--`. Ist N.I.N.A. kurz weg, bleiben die letzten Werte sichtbar und sind mit `ALT` markiert. |
+| 🧊 **Ehrliche Anzeige** | Fehlende Werte erscheinen als `--`. Ist N.I.N.A. kurz weg, bleiben die letzten Werte sichtbar und sind mit `ALT` (englisch `OLD`) markiert. |
 | ⚡ **Ruhiges, gut lesbares Bild** | Große Schrift für alle Werte, flackerfreier Bildaufbau. Die Tasten bleiben auch bei Netzproblemen bedienbar. |
 | 🔋 **Akku & Stromsparen** | Akkusymbol mit Füllstand in der Kopfzeile. Das Display geht nach einstellbarer Zeit aus und wacht per Tastendruck – oder von selbst bei wichtigen Ereignissen – wieder auf. Nach 10 Minuten ohne Tastendruck oder per langem Druck auf die rechte Taste geht der Companion in den Deep Sleep. |
 | 🌙 **Nachtmodus** | Beide Tasten gleichzeitig: alles rot auf Schwarz und stark gedimmt – schont die Dunkeladaption am Teleskop. Helligkeit in 5 Stufen, für Tag und Nacht getrennt gespeichert. |
-| 🧰 **Minimal-Hardware** | Ein LilyGO T-Display, optional ein Akku – Installation komplett über die Arduino IDE, [Gehäuse zum Drucken](hardware/gehaeuse) inklusive. |
+| 🌍 **Deutsch oder Englisch** | Die Display-Texte gibt es in beiden Sprachen, umgeschaltet mit einer Zeile in `secrets.h`. |
+| 🧰 **Minimal-Hardware** | Ein LilyGO T-Display, optional ein Akku – Installation komplett über die Arduino IDE, [Gehäuse zum Drucken](hardware/gehaeuse/README.de.md) inklusive. |
 
 ## 📱 Ansichten
 
 <table>
   <tr>
-    <td align="center"><img src="docs/images/screens/home.png" width="200" alt="Hauptmenü"></td>
-    <td align="center"><img src="docs/images/screens/system.png" width="200" alt="Systemstatus"></td>
-    <td align="center"><img src="docs/images/screens/session.png" width="200" alt="Session"></td>
+    <td align="center"><img src="docs/images/de/screens/home.png" width="200" alt="Hauptmenü"></td>
+    <td align="center"><img src="docs/images/de/screens/system.png" width="200" alt="Systemstatus"></td>
+    <td align="center"><img src="docs/images/de/screens/session.png" width="200" alt="Session"></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/images/screens/camera.png" width="200" alt="Kamera"></td>
-    <td align="center"><img src="docs/images/screens/guiding.png" width="200" alt="Guiding"></td>
-    <td align="center"><img src="docs/images/screens/filter.png" width="200" alt="Filterrad"></td>
+    <td align="center"><img src="docs/images/de/screens/camera.png" width="200" alt="Kamera"></td>
+    <td align="center"><img src="docs/images/de/screens/guiding.png" width="200" alt="Guiding"></td>
+    <td align="center"><img src="docs/images/de/screens/filter.png" width="200" alt="Filterrad"></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/images/screens/object.png" width="200" alt="Objekt"></td>
-    <td align="center"><img src="docs/images/screens/altitude.png" width="200" alt="Höhenverlauf"></td>
-    <td align="center"><img src="docs/images/screens/about.png" width="200" alt="Info"></td>
+    <td align="center"><img src="docs/images/de/screens/object.png" width="200" alt="Objekt"></td>
+    <td align="center"><img src="docs/images/de/screens/altitude.png" width="200" alt="Höhenverlauf"></td>
+    <td align="center"><img src="docs/images/de/screens/about.png" width="200" alt="Info"></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/images/screens/night-session.png" width="200" alt="Nachtmodus: Session"></td>
-    <td align="center"><img src="docs/images/screens/night-altitude.png" width="200" alt="Nachtmodus: Höhenverlauf"></td>
-    <td align="center"><img src="docs/images/screens/brightness.png" width="200" alt="Helligkeitsbalken in der Fußzeile"></td>
+    <td align="center"><img src="docs/images/de/screens/night-session.png" width="200" alt="Nachtmodus: Session"></td>
+    <td align="center"><img src="docs/images/de/screens/night-altitude.png" width="200" alt="Nachtmodus: Höhenverlauf"></td>
+    <td align="center"><img src="docs/images/de/screens/brightness.png" width="200" alt="Helligkeitsbalken in der Fußzeile"></td>
   </tr>
 </table>
 
 > [!NOTE]
-> Die Bilder sind **pixelgenaue Mockups** mit Demodaten: Sie werden von [`tools/render_mockups.py`](tools/render_mockups.py) mit denselben Koordinaten, Farben und derselben 5×7-Schrift erzeugt wie auf dem echten 135 × 240-Display. Die Nachtbilder nutzen dieselbe Rot-Umrechnung wie die Firmware; die gedimmte Hintergrundbeleuchtung lässt sich im Bild nicht zeigen.
+> Die Bilder sind **pixelgenaue Mockups** mit Demodaten: Sie werden von [`tools/render_mockups.py`](tools/render_mockups.py) mit denselben Koordinaten, Farben und derselben 5×7-Schrift erzeugt wie auf dem echten 135 × 240-Display. Die Nachtbilder nutzen dieselbe Rot-Umrechnung wie die Firmware; die gedimmte Hintergrundbeleuchtung lässt sich im Bild nicht zeigen. Gezeigt ist die deutsche Oberfläche (`NINA_LANGUAGE LANG_DE`).
 
 ## 📸 Im Einsatz
 
@@ -91,7 +94,7 @@ flowchart LR
 | Display | MOSI GPIO19 · CLK GPIO18 · CS GPIO5 · DC GPIO16 · RST GPIO23 · BL GPIO4 |
 | Tasten | GPIO0 (**WEITER**) · GPIO35 (**ÖFFNEN / ZURÜCK**) |
 | Akku (optional) | LiPo 1100 mAh, 47 × 29 × 8 mm |
-| Gehäuse | 3D-druckbar, siehe [`hardware/gehaeuse`](hardware/gehaeuse) |
+| Gehäuse | 3D-druckbar, siehe [`hardware/gehaeuse`](hardware/gehaeuse/README.de.md) |
 
 Dokumentation: [LilyGO T-Display Wiki](https://wiki.lilygo.cc/products/t-display-series/t-display/)
 
@@ -119,6 +122,7 @@ Dokumentation: [LilyGO T-Display Wiki](https://wiki.lilygo.cc/products/t-display
 |---|---|
 | `SECRET_WIFI_SSID`, `SECRET_WIFI_PASS` | Zugangsdaten deines WLANs |
 | `SECRET_SITE_LAT`, `SECRET_SITE_LON` | Standort deiner Sternwarte für die Höhenkurve in Dezimalgrad, Länge Ost positiv. Absichtlich `NAN` vorbelegt, damit keine falsche Kurve erscheint. |
+| `NINA_LANGUAGE` | Sprache der Display-Texte: `LANG_DE` für Deutsch. Ohne diese Zeile ist die Anzeige englisch (`LANG_EN`). |
 
 Alles Weitere steht oben im Sketch im Block `CONFIGURE HERE`:
 
@@ -248,7 +252,7 @@ Dokumentation: [N.I.N.A. Advanced API](https://github.com/christian-photo/ninaAP
 - Statusabfragen blockieren kurz (Verbindungs-Timeout 1,5 s). Ist N.I.N.A. nicht erreichbar, werden die übrigen Abfragen der Runde übersprungen.
 - Keine Online-Bilder oder Wetterdaten.
 - Der Akku-Ladestand ist eine Schätzung aus der Spannung, keine Coulomb-Zählung. Ob geladen wird oder nur USB steckt, lässt sich mit der Board-Hardware nicht unterscheiden.
-- Läuft auf einem LilyGO T-Display (`ESP32 Dev Module`, ESP32-Core 3.3.12). Auf dem Gerät geprüft: Anzeige, Verbindung zu N.I.N.A., Akkuanzeige mit und ohne USB sowie Display-Timeout. Ein Live-Betrieb über eine ganze Nacht steht noch aus. Nachtmodus, Helligkeitsstufen und Tastengesten (v0.3) sind ebenfalls auf dem Gerät geprüft, ebenso der Deep Sleep: Einschlafen und Aufwachen per rechter Taste sowie das automatische Einschlafen nach 10 Minuten.
+- Läuft auf einem LilyGO T-Display (`ESP32 Dev Module`, ESP32-Core 3.3.12). Auf dem Gerät geprüft: Anzeige, Verbindung zu N.I.N.A., Akkuanzeige mit und ohne USB sowie Display-Timeout. Ein Live-Betrieb über eine ganze Nacht steht noch aus. Nachtmodus, Helligkeitsstufen und Tastengesten (v0.3) sind ebenfalls auf dem Gerät geprüft, ebenso der Deep Sleep: Einschlafen und Aufwachen per rechter Taste sowie das automatische Einschlafen nach 10 Minuten. Die englischen Display-Texte sind bisher nur kompiliert und als Mockup geprüft.
 
 ## 🗺️ Ideen für später
 
@@ -258,10 +262,12 @@ Dokumentation: [N.I.N.A. Advanced API](https://github.com/christian-photo/ninaAP
 - [x] Akkuanzeige und Display-Timeout (v0.2)
 - [x] Nachtmodus und Helligkeitssteuerung (v0.3)
 - [x] Deep Sleep nach Inaktivität oder per Taste
+- [x] Display-Texte auf Deutsch und Englisch (`NINA_LANGUAGE`)
+- [ ] Englische Display-Texte auf dem Gerät prüfen
 - [ ] Laufzeit mit Akku und Ruhestrom im Deep Sleep messen und dokumentieren
 - [ ] Asynchroner API-Client
 - [x] Fotos vom Gerät im Einsatz
-- [x] Gehäuse zum 3D-Drucken ([`hardware/gehaeuse`](hardware/gehaeuse))
+- [x] Gehäuse zum 3D-Drucken ([`hardware/gehaeuse`](hardware/gehaeuse/README.de.md))
 - [x] Gehäuse an der USB-Seite nachmessen (Buchse, Taster)
 - [x] Gehäuse Probe drucken – passt
 - [ ] Restliche Gehäusemaße nachmessen (`FRONT_H`, `BACK_H`, `WIN_CX`, `BTN_H`)
@@ -273,7 +279,7 @@ pip install pillow
 python3 tools/render_mockups.py
 ```
 
-Das Skript liest die Schrift aus der installierten Adafruit GFX Library und schreibt nach `docs/images/`.
+Das Skript liest die Schrift aus der installierten Adafruit GFX Library und erzeugt beide Sprachen: Englisch nach `docs/images/`, Deutsch nach `docs/images/de/`.
 
 ## 📝 Änderungen
 

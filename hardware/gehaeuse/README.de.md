@@ -1,3 +1,5 @@
+<p align="right"><a href="README.md">🇬🇧 English</a> · <b>🇩🇪 Deutsch</b></p>
+
 # 🧱 Gehäuse zum 3D-Drucken
 
 Zweiteiliges Gehäuse für das LilyGO T-Display (52 × 26 × 6 mm) mit einem 1100-mAh-LiPo-Akku (47 × 29 × 8 mm) darunter.

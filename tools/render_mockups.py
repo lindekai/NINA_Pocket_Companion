@@ -11,7 +11,8 @@ Usage:
 
 The font is read from the installed Adafruit GFX Library
 (default: ~/Documents/Arduino/libraries/Adafruit_GFX_Library/glcdfont.c).
-Requires Pillow. Output goes to docs/images/.
+Requires Pillow. English images go to docs/images/, German ones to
+docs/images/de/ (the sketch's TR("de", "en") texts are mirrored by tr()).
 
 Copyright (c) 2026 Kai Linde - MIT License, see LICENSE.
 """
@@ -44,6 +45,12 @@ def night_pixel(c):
 BG, PANEL, CYAN, GREEN = 0x0006, 0x084D, 0x07FF, 0x07E0
 YELLOW, WHITE, GRAY, RED = 0xFFE0, 0xFFFF, 0xA514, 0xF800
 LINE, GRID = 0x19CA, 0x18E3
+LANG = "en"  # set per pass in main()
+
+
+def tr(de, en):
+    """Same as TR(de, en) in the sketch."""
+    return en if LANG == "en" else de
 DEG = "\xf7"  # degree sign in the classic GFX font (char 247)
 
 
@@ -169,7 +176,7 @@ class Screen:
 D = dict(api=True, camera=True, mount=True, guider=True, wheel=True, focuser=True,
          running=True, parked=False, temp=-9.8, target_temp=-10.0, rms=0.52,
          alt=62.3, az=314.8, ra=23.345, dec=61.216, filter="Ha 7nm",
-         target="NGC 7635", step="Belichtung ausfuehren", camera_name="ATR2600C", cooler=48, bat_mv=3920, bat_pct=69,
+         target="NGC 7635", step=("Belichtung ausfuehren", "Take Exposure"), camera_name="ATR2600C", cooler=48, bat_mv=3920, bat_pct=69,
          completed=42, total=120, exposure=300)
 SITE_LAT, SITE_LON = 52.52, 13.40
 WIFI_IP, NINA_IP = "192.168.1.42", "192.168.1.20"
@@ -180,7 +187,7 @@ def cut(s, n):
 
 
 def yes_no(v):
-    return "OK" if v else "AUS"
+    return "OK" if v else tr("AUS", "OFF")
 
 
 class Pages:
@@ -211,10 +218,11 @@ class Pages:
         self.s.fill_rect(x + 14, y + 2, 2, 4, WHITE)
         self.s.fill_rect(x + 2, y + 2, max(1, (pct * 10 + 50) // 100), 4, c)
 
-    def footer(self, left="WEITER", right="MENU"):
+    def footer(self, left=None, right="MENU"):
+        left = left or tr("WEITER", "NEXT")
         self.sep(216)
         if self.level:
-            self.text(6, 224, "HELL", GRAY)
+            self.text(6, 224, tr("HELL", "BRT"), GRAY)
             for i in range(5):
                 x = 36 + i * 12
                 if i < self.level:
@@ -241,7 +249,8 @@ class Pages:
 
     def home(self, cursor=0):
         self.header("N.I.N.A.")
-        names = ["System", "Session", "Kamera", "Guiding", "Filter", "Objekt", "Hoehe", "Info"]
+        names = ["System", "Session", tr("Kamera", "Camera"), "Guiding", "Filter",
+                 tr("Objekt", "Object"), tr("Hoehe", "Altitude"), "Info"]
         for i, n in enumerate(names):
             y = 29 + i * 20
             sel = i == cursor
@@ -249,70 +258,70 @@ class Pages:
                 self.s.fill_round_rect(3, y - 2, 129, 19, 4, PANEL)
             self.text(10, y, n, YELLOW if sel else WHITE, 2, PANEL if sel else BG)
         self.text(6, 195, "N.I.N.A. ONLINE", GREEN)
-        self.footer("WEITER", "OEFFNEN")
+        self.footer(tr("WEITER", "NEXT"), tr("OEFFNEN", "OPEN"))
 
     def system(self):
         self.header("SYSTEM")
         self.text(6, 30, "ONLINE", GREEN, 2)
-        self.text(6, 50, "Session: AKTIV", YELLOW)
+        self.text(6, 50, tr("Session: AKTIV", "Session: ACTIVE"), YELLOW)
         self.sep(63)
-        self.row(66, "Kamera", "OK", GREEN)
-        self.row(87, "Montierung", "OK")
+        self.row(66, tr("Kamera", "Camera"), "OK", GREEN)
+        self.row(87, tr("Montierung", "Mount"), "OK")
         self.row(108, "Guiding", "OK", GREEN)
-        self.row(129, "Filterrad", "OK", GREEN)
-        self.row(150, "Fokussierer", "OK", GREEN)
+        self.row(129, tr("Filterrad", "Filter wheel"), "OK", GREEN)
+        self.row(150, tr("Fokussierer", "Focuser"), "OK", GREEN)
         self.row(171, "Filter", D["filter"], CYAN)
         self.row(192, "Temp", f"{D['temp']:.1f}{DEG}", CYAN)
         self.footer()
 
     def session(self):
         self.header("SESSION")
-        self.text(6, 30, "AKTIV", GREEN, 2)
-        self.kv(52, "Objekt", D["target"], CYAN)
-        self.kv(85, "Schritt", D["step"])
+        self.text(6, 30, tr("AKTIV", "ACTIVE"), GREEN, 2)
+        self.kv(52, tr("Objekt", "Target"), D["target"], CYAN)
+        self.kv(85, tr("Schritt", "Step"), tr(*D["step"]))
         self.kv(118, "Frames", f"{D['completed']}/{D['total']}")
-        self.kv(151, "Belichtung", f"{D['exposure']} s")
+        self.kv(151, tr("Belichtung", "Exposure"), f"{D['exposure']} s")
         self.footer()
 
     def camera(self):
-        self.header("KAMERA")
+        self.header(tr("KAMERA", "CAMERA"))
         self.text(6, 30, cut(D["camera_name"], 21), CYAN)
-        self.kv(44, "Verbindung", "OK", GREEN)
-        self.kv(77, "Ist-Temperatur", f"{D['temp']:.1f}{DEG}C", CYAN)
-        self.kv(110, "Soll-Temperatur", f"{D['target_temp']:.1f}{DEG}C")
-        self.kv(143, "Kuehlleistung", f"{D['cooler']} %")
+        self.kv(44, tr("Verbindung", "Connection"), "OK", GREEN)
+        self.kv(77, tr("Ist-Temperatur", "Temperature"), f"{D['temp']:.1f}{DEG}C", CYAN)
+        self.kv(110, tr("Soll-Temperatur", "Target temp"), f"{D['target_temp']:.1f}{DEG}C")
+        self.kv(143, tr("Kuehlleistung", "Cooler power"), f"{D['cooler']} %")
         self.footer()
 
     def guiding(self):
         self.header("GUIDING")
         self.kv(32, "Guider", "OK", GREEN)
         self.kv(65, "Status", "Guiding", GREEN)
-        self.kv(98, "RMS gesamt", f"{D['rms']:.2f}\"", GREEN)
-        self.text(6, 143, "Nur N.I.N.A. Daten", GRAY)
+        self.kv(98, tr("RMS gesamt", "Total RMS"), f"{D['rms']:.2f}\"", GREEN)
+        self.text(6, 143, tr("Nur N.I.N.A. Daten", "N.I.N.A. data only"), GRAY)
         self.footer()
 
     def filter(self):
         self.header("FILTER")
-        self.kv(32, "Verbindung", "OK", GREEN)
-        self.kv(65, "Aktiver Filter", D["filter"], CYAN)
-        self.text(6, 110, "Nur Anzeige", GRAY)
+        self.kv(32, tr("Verbindung", "Connection"), "OK", GREEN)
+        self.kv(65, tr("Aktiver Filter", "Active filter"), D["filter"], CYAN)
+        self.text(6, 110, tr("Nur Anzeige", "Display only"), GRAY)
         self.footer()
 
     def object(self):
-        self.header("OBJEKT")
-        self.kv(30, "Ziel", D["target"], CYAN)
-        self.kv(63, "Hoehe (Montierung)", f"{D['alt']:.1f}{DEG}")
-        self.kv(96, "Azimut", f"{D['az']:.1f}{DEG}")
+        self.header(tr("OBJEKT", "OBJECT"))
+        self.kv(30, tr("Ziel", "Target"), D["target"], CYAN)
+        self.kv(63, tr("Hoehe (Montierung)", "Altitude (mount)"), f"{D['alt']:.1f}{DEG}")
+        self.kv(96, tr("Azimut", "Azimuth"), f"{D['az']:.1f}{DEG}")
         self.kv(129, "RA", f"{D['ra']:.2f} h")
         self.kv(162, "Dec", f"{D['dec']:.1f}{DEG}")
         self.footer()
 
     def altitude(self, now):
-        self.header("HOEHE")
+        self.header(tr("HOEHE", "ALTITUDE"))
         self.text(6, 28, cut(D["target"], 10), CYAN, 2)
         cur = altitude_at(now, D["ra"], D["dec"])
         self.text(6, 46, f"{cur:.1f}{DEG}", GREEN, 2)
-        self.text(76, 51, "aktuell", GRAY)
+        self.text(76, 51, tr("aktuell", "now"), GRAY)
         x0, x1, y0, y1 = 18, 130, 76, 184
         s = self.s
         s.line(x0, y0, x0, y1, GRAY)
@@ -343,28 +352,31 @@ class Pages:
         s.fill_circle(cx, cy, 3, GREEN)
         s.vline(cx, y0, y1 - y0, GREEN)
         self.text(7, 193, "-4h", GRAY)
-        self.text(60, 193, "JETZT", GREEN)
+        if LANG == "en":
+            self.text(66, 193, "NOW", GREEN)
+        else:
+            self.text(60, 193, "JETZT", GREEN)
         self.text(108, 193, "+4h", GRAY)
-        self.text(5, 205, "MER=Transit,kein Flip", YELLOW)
-        self.footer("WEITER", "MENU")
+        self.text(5, 205, tr("MER=Transit,kein Flip", "MER=transit, no flip"), YELLOW)
+        self.footer()
 
     def about(self):
         self.header("INFO")
         self.text(6, 30, "N.I.N.A. POCKET v0.3", CYAN)
         self.text(6, 43, "LIVE", GREEN)
         self.text(42, 43, "READ-ONLY", GREEN)
-        self.kv(58, "Akku", f"{D['bat_mv'] / 1000:.2f}V {D['bat_pct']}%", GREEN)
+        self.kv(58, tr("Akku", "Battery"), f"{D['bat_mv'] / 1000:.2f}V {D['bat_pct']}%", GREEN)
         self.text(6, 95, "WiFi:", GRAY)
         self.text(6, 107, WIFI_IP)
         self.text(6, 125, "N.I.N.A. PC (auto):", GRAY)
         self.text(6, 137, NINA_IP)
         self.text(6, 149, "Port: 1888")
-        self.text(6, 167, "Display aus / Schlaf:", GRAY)
+        self.text(6, 167, tr("Display aus / Schlaf:", "Display off / sleep:"), GRAY)
         self.text(6, 179, "5 min / 10 min")
-        self.text(6, 194, "Hell:", GRAY)
-        self.text(42, 194, "Tag 5 Nacht 2")
-        self.text(6, 204, "Nachtmodus:", GRAY)
-        self.text(78, 204, "aus")
+        self.text(6, 194, tr("Hell:", "Brt:"), GRAY)
+        self.text(42, 194, tr("Tag 5 Nacht 2", "Day 5 Night 2"))
+        self.text(6, 204, tr("Nachtmodus:", "Night mode:"), GRAY)
+        self.text(78, 204, tr("aus", "off"))
         self.footer()
 
 
@@ -496,9 +508,11 @@ def hero(screens, author):
     x = 110
     d.text((x, 210), "N.I.N.A.", font=font(64, True), fill=(92, 225, 255))
     d.text((x, 285), "Pocket Companion", font=font(84, True), fill=(245, 247, 252))
-    d.text((x, 400), "Der Status deines Astro-Setups –", font=font(36), fill=(190, 200, 220))
-    d.text((x, 446), "immer im Blick, in der Hosentasche.", font=font(36), fill=(190, 200, 220))
-    chips = ["ESP32 · T-Display", "Read-only", "Auto-Discovery", "Höhenkurve", "Arduino IDE"]
+    d.text((x, 400), tr("Der Status deines Astro-Setups –", "Your astro rig's status –"),
+           font=font(36), fill=(190, 200, 220))
+    d.text((x, 446), tr("immer im Blick, in der Hosentasche.", "always in sight, in your pocket."),
+           font=font(36), fill=(190, 200, 220))
+    chips = ["ESP32 · T-Display", "Read-only", "Auto-Discovery", tr("Höhenkurve", "Altitude curve"), "Arduino IDE"]
     cy, cx = 545, x
     cf = font(26, True)
     overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -512,7 +526,7 @@ def hero(screens, author):
         od.text((cx + 20, cy + 25), c, font=cf, fill=(220, 240, 255, 255), anchor="lm")
         cx += tw + 56
     img.alpha_composite(overlay)
-    d.text((x, h - 110), f"von {author}", font=font(26), fill=(150, 160, 185))
+    d.text((x, h - 110), f"{tr('von', 'by')} {author}", font=font(26), fill=(150, 160, 185))
 
     # side devices first, the centre one is drawn on top
     layout = [("session", -8, 1180, 170), ("system", 8, 1800, 170), ("altitude", 0, 1490, 70)]
@@ -540,25 +554,22 @@ def gallery_tile(screen, label):
     return tile
 
 
-def main():
-    font_path = sys.argv[1] if len(sys.argv) > 1 else \
-        "~/Documents/Arduino/libraries/Adafruit_GFX_Library/glcdfont.c"
-    glyphs = load_font(font_path)
+def render(glyphs, author, out):
     now = demo_time()
     # key, label, draw, night mode, brightness bar level
-    pages = [("home", "Hauptmenü", lambda p: p.home()),
-             ("system", "Systemstatus", lambda p: p.system()),
+    pages = [("home", tr("Hauptmenü", "Main menu"), lambda p: p.home()),
+             ("system", tr("Systemstatus", "System status"), lambda p: p.system()),
              ("session", "Session", lambda p: p.session()),
-             ("camera", "Kamera", lambda p: p.camera()),
+             ("camera", tr("Kamera", "Camera"), lambda p: p.camera()),
              ("guiding", "Guiding", lambda p: p.guiding()),
-             ("filter", "Filterrad", lambda p: p.filter()),
-             ("object", "Objekt", lambda p: p.object()),
-             ("altitude", "Höhenverlauf", lambda p: p.altitude(now)),
+             ("filter", tr("Filterrad", "Filter wheel"), lambda p: p.filter()),
+             ("object", tr("Objekt", "Object"), lambda p: p.object()),
+             ("altitude", tr("Höhenverlauf", "Altitude"), lambda p: p.altitude(now)),
              ("about", "Info", lambda p: p.about()),
-             ("night-session", "Nacht: Session", lambda p: p.session(), True),
-             ("night-altitude", "Nacht: Höhe", lambda p: p.altitude(now), True),
-             ("brightness", "Helligkeit", lambda p: p.system(), False, 3)]
-    (OUT / "screens").mkdir(parents=True, exist_ok=True)
+             ("night-session", tr("Nacht: Session", "Night: Session"), lambda p: p.session(), True),
+             ("night-altitude", tr("Nacht: Höhe", "Night: Altitude"), lambda p: p.altitude(now), True),
+             ("brightness", tr("Helligkeit", "Brightness"), lambda p: p.system(), False, 3)]
+    (out / "screens").mkdir(parents=True, exist_ok=True)
     screens = {}
     for key, label, draw, *opts in pages:
         night, level = (opts + [False, None])[:2]
@@ -566,12 +577,20 @@ def main():
         scr.night = night
         draw(Pages(scr, level))
         screens[key] = scr.img
-        gallery_tile(scr.img, label).save(OUT / "screens" / f"{key}.png", optimize=True)
-        print("screen", key)
+        gallery_tile(scr.img, label).save(out / "screens" / f"{key}.png", optimize=True)
+    hero(screens, author).save(out / "hero.png", optimize=True)
+    with_shadow(device(screens["home"])).save(out / "device-home.png", optimize=True)
+    print(LANG, "->", out.relative_to(ROOT))
+
+
+def main():
+    global LANG
+    font_path = sys.argv[1] if len(sys.argv) > 1 else \
+        "~/Documents/Arduino/libraries/Adafruit_GFX_Library/glcdfont.c"
+    glyphs = load_font(font_path)
     author = sys.argv[2] if len(sys.argv) > 2 else "Kai Linde"
-    hero(screens, author).save(OUT / "hero.png", optimize=True)
-    with_shadow(device(screens["home"])).save(OUT / "device-home.png", optimize=True)
-    print("hero.png, device-home.png")
+    for LANG, out in (("en", OUT), ("de", OUT / "de")):
+        render(glyphs, author, out)
 
 
 if __name__ == "__main__":

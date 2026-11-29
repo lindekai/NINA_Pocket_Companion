@@ -2,6 +2,12 @@
 
 ## Unveröffentlicht
 
+### Sprache
+- Display-Texte auf Deutsch und Englisch: `TR("deutsch","english")` im Sketch, ausgewählt beim Kompilieren über `NINA_LANGUAGE` (`LANG_EN` oder `LANG_DE`). Standard ist Englisch; `#define NINA_LANGUAGE LANG_DE` in `secrets.h` stellt auf Deutsch, ohne den Sketch zu ändern. `secrets_example.h` enthält die Zeile auskommentiert.
+- Im Englischen heißt die Markierung für veraltete Werte `OLD` statt `ALT`.
+- Höhenseite ohne Standort: Der Hinweis nennt jetzt `SECRET_SITE_LAT`/`SECRET_SITE_LON` in `secrets.h` statt der alten Sketch-Konstanten.
+- Beide Sprachen kompilieren; der deutsche Build enthält keine englischen Texte. Die englischen Texte sind noch nicht auf dem Gerät geprüft.
+
 ### Deep Sleep
 - Nach `DEEP_SLEEP_MIN` Minuten ohne Tastendruck (Standard 10, `0` = nie) geht der Companion in den Deep Sleep, auch während einer Session. Display, Hintergrundbeleuchtung, WLAN und Akkumessung sind dann aus; Hintergrundbeleuchtung und Spannungsteiler werden per GPIO-Hold sicher ausgehalten.
 - Rechte Taste 5 s halten schickt ihn jederzeit schlafen. Ab der ersten Sekunde zählt die Fußzeile herunter (`AUS IN 4 S` …), losgelassen vorher bleibt es ein kurzer Druck. Eingeschlafen wird erst nach dem Loslassen.
@@ -24,6 +30,8 @@
 - Probedruck mit allen Änderungen: Platine, Deckel und USB-Öffnung passen.
 
 ### Dokumentation
+- README und Gehäuse-README zweisprachig: Englisch in `README.md`, Deutsch in `README.de.md`, oben jeweils ein Sprachumschalter.
+- `render_mockups.py` erzeugt beide Sprachen: Englisch nach `docs/images/`, Deutsch nach `docs/images/de/`. Die deutschen Bilder sind pixelgleich mit den bisherigen.
 - Mockups: Info-Seite auf v0.3 aktualisiert, neue Bilder für den Nachtmodus (Session, Höhenverlauf) und den Helligkeitsbalken. `render_mockups.py` bildet dazu die Rot-Umrechnung und den Balken der Firmware nach.
 - Gehäuse-README: Draufsicht auf das USB-Ende, die zeigt, wie `BTN_FROM_USB`, `USB_OUT` und `USB_LEN` gemessen werden.
 - README: Foto vom fertigen Companion im gedruckten Gehäuse am Teleskop im Abschnitt „Im Einsatz“.
