@@ -6,3 +6,5 @@
 // Leave as NAN until set; the plot is hidden instead of showing a wrong curve.
 #define SECRET_SITE_LAT NAN
 #define SECRET_SITE_LON NAN
+// Optional: display language, LANG_EN (default) or LANG_DE.
+// #define NINA_LANGUAGE LANG_DE
