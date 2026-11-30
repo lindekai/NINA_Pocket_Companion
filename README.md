@@ -301,6 +301,16 @@ pip install numpy pillow
 python3 tools/render_case.py
 ```
 
+The Instagram reel and story slides are generated the same way, from the mockups, the case renders and the photo, without any screen recording:
+
+```bash
+pip install numpy pillow   # plus ffmpeg for the video
+python3 tools/promo/make_reel.py    # tools/promo/out/reel.mp4 (1080 × 1920, ~28 s)
+python3 tools/promo/make_story.py   # tools/promo/out/story/story_1-6.jpg
+```
+
+The output folder is not part of the repository.
+
 ## 📝 Changes
 
 All changes are listed in the [CHANGELOG](CHANGELOG.md) (in German).

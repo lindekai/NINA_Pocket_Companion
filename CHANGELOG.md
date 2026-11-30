@@ -31,6 +31,7 @@
 
 ### Dokumentation
 - Neues Foto vom Companion im aktuellen Gehäuse (`companion-gehaeuse.jpg`, ohne Metadaten) neben dem ersten Foto im Abschnitt „Im Einsatz“.
+- Neue Skripte `tools/promo/make_reel.py` und `tools/promo/make_story.py`: erzeugen das Instagram-Reel (1080 × 1920, 30 fps, ca. 28 s, Englisch) und sechs Story-Bilder aus Mockups, Gehäuse-Renderings und dem Foto. Ausgabe nach `tools/promo/out/`, der Ordner ist in `.gitignore`. In README und README.de.md beschrieben.
 - Neues Skript `tools/render_case.py`: rendert das Gehäuse direkt aus den STL-Dateien (numpy + Pillow) – Ansicht, Explosionsansicht, drehendes GIF und eine Zeichnung mit Draufsicht, Vorderansicht, USB-Seite und Hauptmaßen (deutsch und englisch). Eingebunden in README und Gehäuse-README.
 - README und Gehäuse-README zweisprachig: Englisch in `README.md`, Deutsch in `README.de.md`, oben jeweils ein Sprachumschalter.
 - `render_mockups.py` erzeugt beide Sprachen: Englisch nach `docs/images/`, Deutsch nach `docs/images/de/`. Die deutschen Bilder sind pixelgleich mit den bisherigen.

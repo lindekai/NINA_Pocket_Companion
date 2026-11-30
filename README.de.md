@@ -299,6 +299,16 @@ pip install numpy pillow
 python3 tools/render_case.py
 ```
 
+Instagram-Reel und Story-Bilder entstehen genauso, aus den Mockups, den Gehäuse-Renderings und dem Foto, ganz ohne Bildschirmaufnahme:
+
+```bash
+pip install numpy pillow   # dazu ffmpeg für das Video
+python3 tools/promo/make_reel.py    # tools/promo/out/reel.mp4 (1080 × 1920, ca. 28 s)
+python3 tools/promo/make_story.py   # tools/promo/out/story/story_1-6.jpg
+```
+
+Der Ausgabeordner gehört nicht zum Repository.
+
 ## 📝 Änderungen
 
 Alle Änderungen stehen im [CHANGELOG](CHANGELOG.md).
