@@ -315,19 +315,25 @@ def turntable_frame(i, n=180, label=True):
 EXPLODE = {"shell": 0, "battery": 6, "pcb": 22, "display": 22, "usb": 22, "lid": 40}
 
 
-def exploded_frame(i, n=210, label=True):
-    t = i / n
-    k = ease_io(min(t / 0.4, 1)) if t < 0.7 else ease_io(1 - (t - 0.7) / 0.3)
-    az = -50 + 40 * math.sin(2 * math.pi * t)
-    fr = BG.copy()
+def exploded_view(k, az, size=SIZE):
+    """Parts in EXPLODE pulled apart by k (0 = assembled, 1 = fully exploded), seen from azimuth az."""
     sel = []
     for name, dz in EXPLODE.items():
         p = parts[name]
         p.offset = np.array([0, 0, dz * k])
         sel.append(p)
-    fr.alpha_composite(render(sel, az, 24, SIZE, 10.0, CENTER + np.array([0, 0, 21 * k - 2])))
+    img = render(sel, az, 24, size, 10.0, CENTER + np.array([0, 0, 21 * k - 2]))
     for p in sel:
         p.offset = np.zeros(3)
+    return img
+
+
+def exploded_frame(i, n=210, label=True):
+    t = i / n
+    k = ease_io(min(t / 0.4, 1)) if t < 0.7 else ease_io(1 - (t - 0.7) / 0.3)
+    az = -50 + 40 * math.sin(2 * math.pi * t)
+    fr = BG.copy()
+    fr.alpha_composite(exploded_view(k, az))
     if label:
         caption(fr, "Exploded view", "shell · LiPo 1100 mAh · T-Display · lid")
     return fr

@@ -420,11 +420,20 @@ def rounded_mask(size, radius):
     return m
 
 
+DEVICE_GLASS, DEVICE_PCB_SIDE, DEVICE_PCB_TOP = 22, 26, 30
+
+
+def device_screen_origin(scale=3):
+    """Top-left corner of the screen inside device(..., scale)."""
+    glass = DEVICE_GLASS * scale // 3
+    return DEVICE_PCB_SIDE * scale // 3 + glass, DEVICE_PCB_TOP * scale // 3 + glass
+
+
 def device(screen, scale=3):
     """Stylized LilyGO T-Display (portrait) with the rendered screen."""
     sw, sh = W * scale, H * scale
-    glass = 22 * scale // 3
-    pcb_side, pcb_top, pcb_bottom = 26 * scale // 3, 30 * scale // 3, 78 * scale // 3
+    glass = DEVICE_GLASS * scale // 3
+    pcb_side, pcb_top, pcb_bottom = DEVICE_PCB_SIDE * scale // 3, DEVICE_PCB_TOP * scale // 3, 78 * scale // 3
     gw, gh = sw + 2 * glass, sh + 2 * glass + 18 * scale // 3
     bw, bh = gw + 2 * pcb_side, gh + pcb_top + pcb_bottom
     img = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
@@ -436,7 +445,7 @@ def device(screen, scale=3):
     # display module with glass
     gx, gy = pcb_side, pcb_top
     d.rounded_rectangle((gx, gy, gx + gw, gy + gh), 6 * scale // 3, fill=(6, 7, 10), outline=(40, 44, 52), width=2)
-    sx, sy = gx + glass, gy + glass
+    sx, sy = device_screen_origin(scale)
     img.paste(screen.resize((sw, sh), Image.NEAREST), (sx, sy))
     # glass reflection
     sheen = Image.new("RGBA", (gw, gh), (0, 0, 0, 0))
@@ -457,14 +466,23 @@ def device(screen, scale=3):
     return img
 
 
-def with_shadow(img, blur=28, offset=(0, 26), alpha=150):
-    pad = blur * 3
-    out = Image.new("RGBA", (img.width + 2 * pad, img.height + 2 * pad), (0, 0, 0, 0))
-    sh = Image.new("RGBA", img.size, (0, 0, 0, alpha))
-    sh.putalpha(Image.eval(img.getchannel("A"), lambda a: a * alpha // 255))
+def shadow_pad(blur=28):
+    return blur * 3
+
+
+def drop_shadow(mask, blur=28, offset=(0, 26), alpha=150):
+    """Blurred shadow of an alpha mask, on a canvas padded by shadow_pad(blur) on every side."""
+    pad = shadow_pad(blur)
+    out = Image.new("RGBA", (mask.width + 2 * pad, mask.height + 2 * pad), (0, 0, 0, 0))
+    sh = Image.new("RGBA", mask.size, (0, 0, 0, alpha))
+    sh.putalpha(Image.eval(mask, lambda a: a * alpha // 255))
     out.alpha_composite(sh, (pad + offset[0], pad + offset[1]))
-    out = out.filter(ImageFilter.GaussianBlur(blur))
-    out.alpha_composite(img, (pad, pad))
+    return out.filter(ImageFilter.GaussianBlur(blur))
+
+
+def with_shadow(img, blur=28, offset=(0, 26), alpha=150):
+    out = drop_shadow(img.getchannel("A"), blur, offset, alpha)
+    out.alpha_composite(img, (shadow_pad(blur),) * 2)
     return out
 
 
